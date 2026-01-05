@@ -8,9 +8,40 @@
 <body>
     <div>
         <h1>PowerCycle</h1>
-        <span>
-            <a href="">Become a Seller</a>
-        </span>
+<nav>
+    <a href="{{ url_for('index') }}">Home</a>
+
+    {% if session.get('user_id') %}
+        | <a href="{{ url_for('home') }}">Dashboard</a>
+
+        {% if session.get('user_type') == 'Seller' %}
+            | <a href="{{ url_for('add_item') }}">Add Listing</a>
+            <!-- | <a href="{{ url_for('my_listings') }}">My Listings</a> -->
+        {% else %}
+            | <a href="{{ url_for('become_seller') }}">Become a Seller</a>
+        {% endif %}
+
+        | <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+        | <a href="{{ url_for('login') }}">Login</a>
+        | <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+</nav>
+
+
+        <h2>Available Items</h2>
+
+        <div class="listings">
+            {% for item in items %}
+            <div class="item-card">
+                <h3>{{ item.ItemName }}</h3>
+                <p>₱{{ item.Price }}</p>
+                <p>Seller: {{ item.FirstName }} {{ item.LastName }}</p>
+                <a href="#">View Item</a>
+            </div>
+            {% endfor %}
+        </div>
+
     </div>
 </body>
 </html>
