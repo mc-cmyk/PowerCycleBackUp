@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ listing.ListingTitle }}</title>
+</head>
+<body>
+
+<h2>{{ listing.ListingTitle }}</h2>
+
+<p><strong>Seller:</strong> {{ listing.FirstName }} {{ listing.LastName }}</p>
+<p><strong>Item Quantity</strong>{{ listing.item_count }}</p>
+<p><strong>Description:</strong> {{ listing.ListingDescription }}</p>
+<p><strong>Condition:</strong> {{ listing.Condition }}</p>
+
+
+
+{% if listing.item_count > 0 %}
+    <p><strong>Status:</strong> Available</p>
+{% else %}
+    <p><strong>Status:</strong> Sold out</p>
+{% endif %}
+
+<p><strong>Price:</strong> ₱{{ listing.Price }}</p>
+<p><strong>Location:</strong> {{ listing.Location }}</p>
+
+<hr>
+
+<h3>Images</h3>
+{% for img in images %}
+    <img src="{{ url_for('static', filename='uploads/' + img.ImagePath) }}"
+         width="200"
+         style="margin-right:10px;">
+{% endfor %}
+
+<hr>
+
+
+{% if session.get('user_id')
+   and listing.item_count > 0
+   and session.get('user_id') != listing.SellerID
+   and not already_ordered %}
+<form method="POST" action="{{ url_for('place_order', listing_id=listing.ListingID) }}">
+    <button type="submit">Place an Order</button>
+</form>
+
+{% elif already_ordered %}
+<p><strong>You have already placed an order for this item.</strong></p>
+{% endif %}
+
+<!-- {% if session.get('user_id') and listing.item_count > 0 and session.get('user_id') != listing.SellerID %}
+<form method="POST" action="{{ url_for('place_order', listing_id=listing.ListingID) }}">
+    
+    <!-- <label>Quantity:</label>
+    <input 
+        type="number" 
+        name="quantity"
+        min="1"
+        max="{{ listing.item_count }}"
+        value="1"
+        required
+    > -->
+
+    <!-- <br><br>
+    <button type="submit">Place an Order</button>
+</form>
+{% endif %} --> 
+
+<br><br>
+<a href="{{ url_for('home') }}">Back</a>
+
+</body>
+</html>

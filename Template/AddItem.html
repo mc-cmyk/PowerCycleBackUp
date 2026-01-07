@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Listing</title>
+</head>
+<body>
+
+<h2>Add New Listing</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <div>
+        <label>Item Title</label><br>
+        <input type="text" name="title" required>
+    </div>
+
+    
+    <label>Item Images</label><br>
+    <input type="file" name="images[]" multiple accept="image/*" required>
+   
+    <div>
+    <label>Item Quantity</label><br>
+    <input type="number" name="item_count" min="1" value="1" required>
+    </div>
+
+    
+    <label>Category</label><br>
+    <select name="category_id" required>
+        {% for cat in categories %}
+            <option value="{{ cat.CategoryID }}">
+                {{ cat.CategoryName }}
+            </option>
+        {% endfor %}
+    </select>
+    
+
+
+    <div>
+        <label>Condition</label><br>
+
+        <label>
+            <input type="radio" name="condition" value="Brand New" required>
+            Brand New
+        </label><br>
+
+        <label>
+            <input type="radio" name="condition" value="Like New">
+            Like New
+        </label><br>
+
+        <label>
+            <input type="radio" name="condition" value="Good">
+            Good
+        </label><br>
+
+        <label>
+            <input type="radio" name="condition" value="Fair">
+            Fair
+        </label><br>
+
+        <label>
+            <input type="radio" name="condition" value="For Parts / Not Working">
+            For Parts / Not Working
+        </label>
+    </div>
+
+    <div>
+        <label>Location</label><br>
+        <input type="text" name="location"
+            placeholder="City / Area (e.g. Quezon City)"
+            required>
+    </div>
+
+
+    <div>
+        <label>Price</label><br>
+        <input type="number" name="price" step="0.01" required>
+    </div>
+
+    <div>
+        <label>Description</label><br>
+        <textarea name="description" required></textarea>
+    </div>
+
+    <br>
+    <button type="submit">Post Listing</button>
+    <a href="{{ url_for('home') }}" style="margin-left: 10px;">Cancel</a>
+
+</form>
+
+</body>
+</html>

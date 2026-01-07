@@ -7,16 +7,19 @@
 </head>
 <body>
     <div>
-        <h1>PowerCycle</h1>
+        <span>
+            <h1>PowerCycle</h1>
+        </span>
+    </div>
+
 <nav>
-    <a href="{{ url_for('index') }}">Home</a>
-
+    <a href="{{ url_for('home') }}">Home</a>
     {% if session.get('user_id') %}
-        | <a href="{{ url_for('home') }}">Dashboard</a>
-
+            | <a href="{{ url_for('my_orders') }}">Orders</a>
+            | <a href="{{ url_for('buyer_dashboard') }}">Dashboard</a>
         {% if session.get('user_type') == 'Seller' %}
-            | <a href="{{ url_for('add_item') }}">Add Listing</a>
-            <!-- | <a href="{{ url_for('my_listings') }}">My Listings</a> -->
+            | <a href="{{ url_for('my_listings') }}">My Listing</a>
+            | <a href="{{ url_for('seller_dashboard') }}">Seller Dashboard</a>
         {% else %}
             | <a href="{{ url_for('become_seller') }}">Become a Seller</a>
         {% endif %}
@@ -34,14 +37,25 @@
         <div class="listings">
             {% for item in items %}
             <div class="item-card">
-                <h3>{{ item.ItemName }}</h3>
+                <h3>{{ item.ListingTitle }}</h3>
+                <p>{{ item.Location }}</p>
                 <p>₱{{ item.Price }}</p>
-                <p>Seller: {{ item.FirstName }} {{ item.LastName }}</p>
-                <a href="#">View Item</a>
+                <p>Seller: {{ item.FirstName }} {{ item.LastName }}</p>              
+                <a href="{{ url_for('view_listing', listing_id=item.ListingID) }}">
+                    View Item
+                </a>
+
+
             </div>
             {% endfor %}
         </div>
 
+    </div>
+
+    <div>
+        <span style="text-align: end;">
+            <p>user: <strong>{{ session.first_name }}</strong></p>
+        </span>
     </div>
 </body>
 </html>

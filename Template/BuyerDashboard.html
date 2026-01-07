@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buyer Dashboard</title>
+    <style>
+        .section {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+        <h1>PowerCycle</h1>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            {% if session.get('user_id') %}
+                    | <a href="{{ url_for('my_orders') }}">Orders</a>
+                    | <a href="{{ url_for('buyer_dashboard') }}">Dashboard</a>
+                {% if session.get('user_type') == 'Seller' %}
+                    | <a href="{{ url_for('my_listings') }}">My Listing</a>
+                    | <a href="{{ url_for('seller_dashboard') }}">Seller Dashboard</a>
+                {% else %}
+                    | <a href="{{ url_for('become_seller') }}">Become a Seller</a>
+                {% endif %}
+
+                | <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                | <a href="{{ url_for('login') }}">Login</a>
+                | <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+
+<h2>Buyer Dashboard</h2>
+
+
+<nav>
+    Pending ({{ pending_count }}) |
+    Completed ({{ completed_count }}) |
+    Cancelled ({{ cancelled_count }}) |
+</nav>
+
+<hr>
+
+<h3>Pending Orders</h3>
+<div class="section">
+    {% if pending_orders %}
+        {% for order in pending_orders %}
+            <p>
+                <strong>{{ order.ListingTitle }}</strong><br>
+                Quantity: {{ order.Quantity }}<br>
+                Ordered on: {{ order.Created_at }}
+            </p>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No pending orders.</p>
+    {% endif %}
+</div>
+
+<h3>Completed Orders</h3>
+<div class="section">
+    {% if completed_orders %}
+        {% for order in completed_orders %}
+            <p>
+                <strong>{{ order.ListingTitle }}</strong><br>
+                Quantity: {{ order.Quantity }}<br>
+                Completed on: {{ order.Updated_at }}
+            </p>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No completed orders.</p>
+    {% endif %}
+</div>
+
+<h3>Cancelled Orders</h3>
+<div class="section">
+    {% if cancelled_orders %}
+        {% for order in cancelled_orders %}
+            <p>
+                <strong>{{ order.ListingTitle }}</strong><br>
+                Quantity: {{ order.Quantity }}<br>
+                Cancelled on: {{ order.Updated_at }}
+            </p>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No cancelled orders.</p>
+    {% endif %}
+</div>
+
+
+
+</body>
+</html>

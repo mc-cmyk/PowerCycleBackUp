@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+</head>
+<body>
+
+        <h1>PowerCycle</h1>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            {% if session.get('user_id') %}
+                    | <a href="{{ url_for('my_orders') }}">Orders</a>
+                    | <a href="{{ url_for('buyer_dashboard') }}">Dashboard</a>
+                {% if session.get('user_type') == 'Seller' %}
+                    | <a href="{{ url_for('my_listings') }}">My Listing</a>
+                    | <a href="{{ url_for('seller_dashboard') }}">Seller Dashboard</a>
+                {% else %}
+                    | <a href="{{ url_for('become_seller') }}">Become a Seller</a>
+                {% endif %}
+
+                | <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                | <a href="{{ url_for('login') }}">Login</a>
+                | <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+
+<h2>My Orders</h2>
+
+{% if orders %}
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Order ID</th>
+        <th>Item</th>
+        <th>Order Quantity</th>
+        <th>Seller</th>
+        <th>Price</th>
+        <th>Date</th>
+        <th>Transaction Status</th>
+
+
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.OrderID }}</td>
+        <td>{{ order.ListingTitle }}</td>
+        <td>{{ order.Quantity }}</td>
+        <td>{{ order.FirstName }} {{ order.LastName }}</td>
+        <td>₱{{ order.Price }}</td>
+        <td>{{ order.Created_at }}</td>
+
+        <td>
+            {{ order.TransactionStatus }}
+
+            {% if order.TransactionStatus == 'Pending' and not order.BuyerConfirmed %}
+                <br>
+                <form method="POST"
+                    action="{{ url_for('buyer_confirm', order_id=order.OrderID) }}">
+                    <button type="submit">Confirm Receipt</button>
+                </form>
+            {% endif %}
+        </td>
+
+
+        {% if order.TransactionStatus == 'Pending' %}
+            <form method="POST" action="{{ url_for('cancel_order', order_id=order.OrderID) }}">
+                <button type="submit">Cancel Order</button>
+            </form>
+        {% else %}
+            <span style="color: gray;">—</span>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>You have no orders yet.</p>
+{% endif %}
+
+<a href="{{ url_for('home') }}">Back</a>
+
+</body>
+</html>
